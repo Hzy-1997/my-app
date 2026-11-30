@@ -9,7 +9,8 @@ import {
   hotelApi,
   serviceApi,
   ticketingApi,
-  performanceApi
+  performanceApi,
+  displayApi
 } from "../../api/index"
 
 Page({
@@ -32,6 +33,7 @@ Page({
     gImgUrl: app.globalData.gImgUrl,
     dada: [],
     show: true,
+    bannerList: [],
   },
 
   /**
@@ -347,15 +349,38 @@ Page({
 
   // 首页轮播图列表
   async getBannerList() {
-    let res = await performanceApi.bannerImageList()
-    console.log("轮播", res)
-
+    let res = await displayApi.bannerImageList({
+      positionCode: 15,
+    })
+    this.setData({
+      bannerList: res.data
+    })
+    console.log(this.data.bannerList)
   },
 
+  // 轮播图跳转
+  headerSwiper(e) {
 
+    let {
+      item
+    } = e.currentTarget.dataset
+
+    if (item.jumpType == 2) {
+      wx.navigateTo({
+        url: `${item.jumpUrl}`
+      })
+    } else if (item.jumpType == 3) {
+      app.globalData.bannerUrl = item.jumpUrl;
+      wx.navigateTo({
+        url: "/subpackages/webviewHTML/webviewHTML"
+      })
+    }
+
+  },
   // 首页弹窗获取
   async getActivePopup() {
-    let res = await performanceApi.popupImage()
+    return;
+    let res = await displayApi.popupImage()
     console.log("弹窗", res)
   },
 

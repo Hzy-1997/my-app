@@ -10,8 +10,7 @@
     "packNpmRelationList": [],
     "babelSetting": {
       "ignore": [],
-      "disablePlugins": [],
-      "outputPath": ""
+      "disablePlugins": []
     },
     "compileWorklet": false,
     "uglifyFileName": false,

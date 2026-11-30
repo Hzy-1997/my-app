@@ -50,7 +50,8 @@
         "traditional/traditional",
         "interactive/interactive",
         "performanceList/performanceList",
-        "performanceDetails/performanceDetails"
+        "performanceDetails/performanceDetails",
+        "webviewHTML/webviewHTML"
       ]
     }
   ],

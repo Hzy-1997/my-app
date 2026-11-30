@@ -30,21 +30,3 @@ export const reminder = (data) => {
   })
 }
 
-// 轮播图管理
-export const bannerImageList = (data) => {
-  return request({
-    url: "/performance/bannerList",
-    method: "get",
-    data
-  })
-}
-
-
-// 首页弹窗管理
-export const popupImage = (data) => {
-  return request({
-    url: "/performance/popupList",
-    method: "get",
-    data
-  })
-}

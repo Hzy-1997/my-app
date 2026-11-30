@@ -205,7 +205,7 @@ page {
 }
 
 .dot.active {
-  width: 60rpx;
+  width: 80rpx;
   background: #AFDCDF;
 }
 

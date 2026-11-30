@@ -23,9 +23,9 @@
     </view>
 
 
-    <view class="contact-section">
+    <view class="contact-section" wx:if="{{false}}">
       <view class="contact-section-title">
-        <view class="contact-list" bind:tap="makeCall" >咨询电话：012-1878211</view>
+        <view class="contact-list" bind:tap="makeCall">咨询电话：012-1878211</view>
       </view>
       <view class="contact-list">服务时间：08:00 - 18:00</view>
       <!-- <view class="section-list-box">
