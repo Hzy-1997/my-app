@@ -30,7 +30,8 @@ Page({
     strategyList: [],
     tickeList: [],
     gImgUrl: app.globalData.gImgUrl,
-    dada: []
+    dada: [],
+    show: true,
   },
 
   /**
@@ -356,6 +357,23 @@ Page({
   async getActivePopup() {
     let res = await performanceApi.popupImage()
     console.log("弹窗", res)
+  },
 
+
+  // 弹窗跳转
+  stopProp() {
+    console.log(123)
+  },
+
+  showPopup() {
+    this.setData({
+      show: true
+    });
+  },
+
+  onClose() {
+    this.setData({
+      show: false
+    });
   },
 })
