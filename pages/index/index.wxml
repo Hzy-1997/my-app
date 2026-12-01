@@ -125,8 +125,8 @@
   </view>
 
   <view wx:if="{{show}}" class="custom-mask" bindtap="onClose" catchtouchmove="noop">
-    <view class="custom-popup" catchtap="stopProp">
-      <image class="popup-img" src="" mode="widthFix" />
+    <view class="custom-popup">
+      <image class="popup-img" catchtap="stopProp" data-item="{{popupList[popupIndex]}}" src="{{gImgUrl}}{{popupList[popupIndex].imageUrl}}" mode="widthFix" />
       <view class="close-btn" catchtap="onClose">×</view>
     </view>
   </view>

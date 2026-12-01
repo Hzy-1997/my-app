@@ -13,7 +13,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    const url = app.globalData.bannerUrl // 直接取原始 URL
+    const url = app.globalData.HtmlUrl // 直接取原始 URL
     if (!url) {
       wx.showToast({
         title: '链接不存在',
