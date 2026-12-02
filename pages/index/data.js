@@ -1,5 +1,6 @@
 // 对象一：顶部导航
-export const navMenu = [{
+export const navMenu = [
+  {
     id: "1",
     name: '购票',
     link: '/tickets',

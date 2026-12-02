@@ -25,8 +25,8 @@ const LINE_WIDTH = 50; // 下划线宽度
 Page({
   data: {
     // ================= 基础地图配置 =================
-    longitude: 119.3098, // 地图中心点经度
-    latitude: 31.7868, // 地图中心点纬度
+    longitude: 107.360323, // 地图中心点经度
+    latitude: 32.475576, // 地图中心点纬度
     scale: 12, // 初始缩放级别（12级能看到宏观大区）
     markers: [], // 最终交给地图组件渲染的标记点数组
 
@@ -35,22 +35,82 @@ Page({
 
     // ================= 景区边界多边形配置 =================
     polygons: [{
-      points: [{
-        latitude: 31.790,
-        longitude: 119.305
-      },
-      {
-        latitude: 31.790,
-        longitude: 119.320
-      },
-      {
-        latitude: 31.785,
-        longitude: 119.320
-      },
-      {
-        latitude: 31.785,
-        longitude: 119.305
-      }
+      points: [
+        // 右上
+        {
+          latitude: 32.509646,
+          longitude: 107.362451
+        },
+        {
+          latitude: 32.50596,
+          longitude: 107.385868,
+        },
+        {
+          latitude: 32.498718,
+          longitude: 107.405226,
+        },
+        {
+          latitude: 32.489437,
+          longitude: 107.414097,
+        },
+        {
+          latitude: 32.476464,
+          longitude: 107.418496,
+        },
+
+        //右下
+        {
+          latitude: 32.466923,
+          longitude: 107.418787,
+        },
+        {
+          latitude: 32.461937,
+          longitude: 107.416918,
+        },
+        {
+          latitude: 32.456243,
+          longitude: 107.410479,
+        },
+        {
+          latitude: 32.444705,
+          longitude: 107.383972,
+        },
+        {
+          latitude: 32.439565,
+          longitude: 107.350206,
+        },
+
+        //左下
+        {
+          latitude: 32.438658,
+          longitude: 107.331852
+        },
+        {
+          latitude: 32.440398,
+          longitude: 107.324614,
+        },
+        {
+          latitude: 32.444723,
+          longitude: 107.314303,
+        },
+        {
+          latitude: 32.457758,
+          longitude: 107.298143,
+        },
+
+        // 左上
+        {
+          latitude: 32.482522,
+          longitude: 107.294853
+        },
+        {
+          latitude: 32.496096,
+          longitude: 107.315759,
+        },
+        {
+          latitude: 32.504332,
+          longitude: 107.33315,
+        },
       ],
       strokeWidth: 2, // 边框宽度
       strokeColor: "#1E90FF", // 边框颜色
@@ -59,149 +119,149 @@ Page({
 
     // ================= 层级 1：宏观 3个大区 =================
     level1Markers: [{
-      id: 101,
-      latitude: 31.790,
-      longitude: 119.310,
-      title: '核心大区',
-      isArea: true,
-      iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-      width: 40,
-      height: 40,
-      callout: {
-        content: '核心大区',
-        display: 'ALWAYS',
-        padding: 8
+        id: 101,
+        latitude: 32.475585,
+        longitude: 107.332404,
+        title: '西部大区',
+        isArea: true,
+        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+        width: 40,
+        height: 40,
+        callout: {
+          content: '西部大区',
+          display: 'ALWAYS',
+          padding: 8
+        }
+      },
+      {
+        id: 102,
+        latitude: 32.483718,
+        longitude: 107.367564,
+        title: '核心大区',
+        isArea: true,
+        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+        width: 40,
+        height: 40,
+        callout: {
+          content: '核心大区',
+          display: 'ALWAYS',
+          padding: 8
+        }
+      },
+      {
+        id: 103,
+        latitude: 32.47538,
+        longitude: 107.396161,
+        title: '东部大区',
+        isArea: true,
+        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+        width: 40,
+        height: 40,
+        callout: {
+          content: '东部大区',
+          display: 'ALWAYS',
+          padding: 8
+        }
       }
-    },
-    {
-      id: 102,
-      latitude: 31.785,
-      longitude: 119.320,
-      title: '东部大区',
-      isArea: true,
-      iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-      width: 40,
-      height: 40,
-      callout: {
-        content: '东部大区',
-        display: 'ALWAYS',
-        padding: 8
-      }
-    },
-    {
-      id: 103,
-      latitude: 31.795,
-      longitude: 119.305,
-      title: '西部大区',
-      isArea: true,
-      iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-      width: 40,
-      height: 40,
-      callout: {
-        content: '西部大区',
-        display: 'ALWAYS',
-        padding: 8
-      }
-    }
     ],
 
     // ================= 层级 2：中观 6个片区 =================
     level2Markers: [{
-      id: 201,
-      parentId: 101,
-      latitude: 31.791,
-      longitude: 119.311,
-      title: '核心-广场',
-      isArea: true,
-      iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-      width: 35,
-      height: 35,
-      callout: {
-        content: '核心-广场',
-        display: 'BYCLICK',
-        padding: 8
+        id: 201,
+        parentId: 101,
+        latitude: 32.478681,
+        longitude: 107.374907,
+        title: '核心-广场',
+        isArea: true,
+        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+        width: 35,
+        height: 35,
+        callout: {
+          content: '核心-广场',
+          display: 'BYCLICK',
+          padding: 8
+        }
+      },
+      {
+        id: 202,
+        parentId: 101,
+        latitude: 32.482447,
+        longitude: 107.361236,
+        title: '核心-剧院',
+        isArea: true,
+        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+        width: 35,
+        height: 35,
+        callout: {
+          content: '核心-剧院',
+          display: 'BYCLICK',
+          padding: 8
+        }
+      },
+      {
+        id: 206,
+        parentId: 102,
+        latitude: 32.473032,
+        longitude: 107.356679,
+        title: '东区-水幕',
+        isArea: true,
+        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+        width: 35,
+        height: 35,
+        callout: {
+          content: '东区-水幕',
+          display: 'BYCLICK',
+          padding: 8
+        }
+      },
+      {
+        id: 207,
+        parentId: 102,
+        latitude: 32.469777,
+        longitude: 107.341632,
+        title: '东区-花海',
+        isArea: true,
+        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+        width: 35,
+        height: 35,
+        callout: {
+          content: '东区-花海',
+          display: 'BYCLICK',
+          padding: 8
+        }
+      },
+      {
+        id: 211,
+        parentId: 103,
+        latitude: 32.472405,
+        longitude: 107.404666,
+        title: '西区-草坪',
+        isArea: true,
+        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+        width: 35,
+        height: 35,
+        callout: {
+          content: '西区-草坪',
+          display: 'BYCLICK',
+          padding: 8
+        }
+      },
+      {
+        id: 212,
+        parentId: 103,
+        latitude: 32.477191,
+        longitude: 107.38616,
+        title: '西区-舞台',
+        isArea: true,
+        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+        width: 35,
+        height: 35,
+        callout: {
+          content: '西区-舞台',
+          display: 'BYCLICK',
+          padding: 8
+        }
       }
-    },
-    {
-      id: 202,
-      parentId: 101,
-      latitude: 31.789,
-      longitude: 119.312,
-      title: '核心-剧院',
-      isArea: true,
-      iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-      width: 35,
-      height: 35,
-      callout: {
-        content: '核心-剧院',
-        display: 'BYCLICK',
-        padding: 8
-      }
-    },
-    {
-      id: 206,
-      parentId: 102,
-      latitude: 31.786,
-      longitude: 119.321,
-      title: '东区-水幕',
-      isArea: true,
-      iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-      width: 35,
-      height: 35,
-      callout: {
-        content: '东区-水幕',
-        display: 'BYCLICK',
-        padding: 8
-      }
-    },
-    {
-      id: 207,
-      parentId: 102,
-      latitude: 31.784,
-      longitude: 119.322,
-      title: '东区-花海',
-      isArea: true,
-      iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-      width: 35,
-      height: 35,
-      callout: {
-        content: '东区-花海',
-        display: 'BYCLICK',
-        padding: 8
-      }
-    },
-    {
-      id: 211,
-      parentId: 103,
-      latitude: 31.794,
-      longitude: 119.306,
-      title: '西区-草坪',
-      isArea: true,
-      iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-      width: 35,
-      height: 35,
-      callout: {
-        content: '西区-草坪',
-        display: 'BYCLICK',
-        padding: 8
-      }
-    },
-    {
-      id: 212,
-      parentId: 103,
-      latitude: 31.796,
-      longitude: 119.307,
-      title: '西区-舞台',
-      isArea: true,
-      iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-      width: 35,
-      height: 35,
-      callout: {
-        content: '西区-舞台',
-        display: 'BYCLICK',
-        padding: 8
-      }
-    }
     ],
 
     // ================= 层级 3：微观演出点 =================
@@ -263,7 +323,7 @@ Page({
       selectedIcon: "#",
       status: true,
       title: "停车"
-    },],
+    }, ],
 
     isActive: 1,
     scrollLeft: 0, // 导航栏横向滚动距离（px）
@@ -273,7 +333,9 @@ Page({
   // ================= 页面生命周期：加载 =================
   onLoad() {
     // rpx 与 px 的换算比例（750rpx = 屏幕宽度），用于计算下划线位置和导航栏滚动距离
-    const { windowWidth } = wx.getSystemInfoSync();
+    const {
+      windowWidth
+    } = wx.getSystemInfoSync();
     this.rpxScale = windowWidth / 750;
     this.windowWidth = windowWidth;
 
@@ -281,35 +343,35 @@ Page({
 
     // 定义6个片区的中心点坐标
     const areaCenters = [{
-      areaId: 201,
-      lat: 31.791,
-      lng: 119.311
-    },
-    {
-      areaId: 202,
-      lat: 31.789,
-      lng: 119.312
-    },
-    {
-      areaId: 206,
-      lat: 31.786,
-      lng: 119.321
-    },
-    {
-      areaId: 207,
-      lat: 31.784,
-      lng: 119.322
-    },
-    {
-      areaId: 211,
-      lat: 31.794,
-      lng: 119.306
-    },
-    {
-      areaId: 212,
-      lat: 31.796,
-      lng: 119.307
-    }
+        areaId: 201,
+        lat: 32.478681,
+        lng: 107.374907
+      },
+      {
+        areaId: 202,
+        lat: 32.482447,
+        lng: 107.361236
+      },
+      {
+        areaId: 206,
+        lat: 32.473032,
+        lng: 107.356679
+      },
+      {
+        areaId: 207,
+        lat: 32.469777,
+        lng: 107.341632
+      },
+      {
+        areaId: 211,
+        lat: 32.472405,
+        lng: 107.404666
+      },
+      {
+        areaId: 212,
+        lat: 32.477191,
+        lng: 107.38616
+      }
     ];
 
     // 模拟生成 60 个演出点，随机散布在 6 个片区中心点附近
@@ -509,10 +571,10 @@ Page({
                 duration: 1500
               });
 
-              // 【核心修改】：平滑滑动回中心点
+              // 【核心修改】：平滑滑动回中心点 
               mapCtx.moveToLocation({
-                latitude: 31.7868,
-                longitude: 119.3098
+                latitude: this.data.latitude,
+                longitude: this.data.longitude
               });
             }
           }

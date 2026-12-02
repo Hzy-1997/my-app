@@ -63,13 +63,14 @@ page {
   height: 200rpx;
   padding: 0rpx 20rpx;
   background: #ffff;
+
 }
 
 .grid-container-top {
   height: 100%;
   display: grid;
-  grid-template-columns: auto auto auto auto;
-  grid-column-gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-column-gap: 45px;
 }
 
 .grid-container {
@@ -77,7 +78,6 @@ page {
   display: grid;
   grid-template-columns: auto auto auto auto auto;
   grid-column-gap: 20px;
-
 }
 
 .nav-tabs_item {
@@ -366,6 +366,7 @@ page {
   align-items: center;
   justify-content: center;
   z-index: 9999;
+  border: 1px solid;
 }
 
 .custom-popup {
@@ -374,6 +375,7 @@ page {
   align-items: center;
   justify-content: center;
   position: relative;
+  border: 1px solid;
 }
 
 .close-btn {
@@ -390,9 +392,10 @@ page {
   background: rgba(0, 0, 0, 0.6);
   border-radius: 50%;
   z-index: 10;
-
+  border: 1px solid #fff;
 }
 
 .popup-img {
+  border: 1px solid;
   max-width: 700rpx;
 }

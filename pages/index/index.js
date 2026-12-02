@@ -34,8 +34,6 @@ Page({
     dada: [],
     show: true,
     bannerList: [],
-    popupList: [],
-    popupIndex: 0,
   },
 
   /**
@@ -372,7 +370,7 @@ Page({
         url: `${item.jumpUrl}`
       })
     } else if (item.jumpType == 3) {
-      app.globalData.HtmlUrl = item.jumpUrl;
+      app.globalData.bannerUrl = item.jumpUrl;
       wx.navigateTo({
         url: "/subpackages/webviewHTML/webviewHTML"
       })
@@ -381,57 +379,26 @@ Page({
   },
   // 首页弹窗获取
   async getActivePopup() {
-
-    let res = await displayApi.popupImage({
-      positionCode: 23,
-    })
-    this.setData({
-      popupList: res.data
-    })
-    console.log(res)
+    return;
+    let res = await displayApi.popupImage()
+    console.log("弹窗", res)
   },
 
-  noop() {
-  
-  },
 
   // 弹窗跳转
-  stopProp(e) {
-    let {
-      item
-    } = e.currentTarget.dataset
-    console.log(item)
-
-    if (item.jumpType == 1) {
-      wx.navigateTo({
-        url: `${item.jumpUrl}`,
-      })
-    } else if (item.jumpType == 3) {
-      app.globalData.HtmlUrl = item.jumpUrl;
-      wx.navigateTo({
-        url: "/subpackages/webviewHTML/webviewHTML"
-      })
-    }
+  stopProp() {
+    console.log(123)
   },
 
-  // 弹窗图切换
+  showPopup() {
+    this.setData({
+      show: true
+    });
+  },
+
   onClose() {
-    const {
-      popupIndex,
-      popupList
-    } = this.data;
-    const isLast = popupIndex >= popupList.length - 1;
-    if (isLast) {
-      this.setData({
-        show: false
-      });
-      this.setData({
-        popupIndex: 0
-      });
-    } else {
-      this.setData({
-        popupIndex: popupIndex + 1
-      });
-    }
+    this.setData({
+      show: false
+    });
   },
 })
