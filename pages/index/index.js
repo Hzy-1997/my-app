@@ -1,4 +1,5 @@
 const app = getApp()
+
 import {
   navMenu,
   categoryMenu
@@ -7,7 +8,9 @@ import {
 import {
   hotelApi,
   serviceApi,
-  ticketingApi
+  ticketingApi,
+  performanceApi,
+  displayApi
 } from "../../api/index"
 
 Page({
@@ -20,6 +23,7 @@ Page({
     categoryMenu,
     background: 5,
     currentIndex: 0,
+    headerCurrentIndex: 0,
     headerBgColor: 'rgba(255, 255, 255, 0)', // 初始透明
     textColor: "#fff",
     navBarHeight: 0,
@@ -27,7 +31,9 @@ Page({
     strategyList: [],
     tickeList: [],
     gImgUrl: app.globalData.gImgUrl,
-    dada: []
+    dada: [],
+    show: true,
+    bannerList: [],
   },
 
   /**
@@ -51,6 +57,8 @@ Page({
     this.getHotelList()
     this.getStrategyList()
     this.getTicketList()
+    this.getActivePopup()
+    this.getBannerList()
   },
 
   /**
@@ -114,6 +122,8 @@ Page({
       });
     }
   },
+
+
   onPageScroll(e) {
     // e.scrollTop 是页面滚动距离
     const scrollTop = e.scrollTop;
@@ -141,6 +151,7 @@ Page({
       hotelList: data
     })
   },
+
   // 攻略列表
   async getStrategyList() {
     let res = await serviceApi.strategyListApi()
@@ -149,6 +160,7 @@ Page({
       strategyList: data
     })
   },
+
   // 产品列表
   async getTicketList() {
     let res = await ticketingApi.ticketingListApi({
@@ -184,9 +196,8 @@ Page({
         })
         break;
       case '4':
-        wx.showToast({
-          title: `${item.name}页面开发中`,
-          icon: 'none'
+        wx.navigateTo({
+          url: "/subpackages/sightseeingBus/sightseeingBus"
         })
         break;
       case '5':
@@ -211,7 +222,7 @@ Page({
     switch (num) {
       case "1":
         wx.navigateTo({
-          url: `/pages/touristGuide/touristGuide?type=${num}`,
+          url: '/pages/performance/performance',
         })
         break;
       case "2":
@@ -225,13 +236,12 @@ Page({
         //   icon: 'none'
         // })
         wx.navigateTo({
-          url: "/pages/campsitePage/campsitePage"
+          url: `/pages/touristGuide/touristGuide?type=${num}`,
         })
-
         break;
       case "4":
         wx.navigateTo({
-          url: "/subpackages/sightseeingBus/sightseeingBus"
+          url: "/pages/campsitePage/campsitePage"
         })
         break;
       case "5":
@@ -259,6 +269,11 @@ Page({
           url: `/subpackages/parkingSpace/parkingSpace`
         })
         break;
+      case "10":
+        wx.navigateTo({
+          url: `/subpackages/customerService/customerService`
+        })
+        break;
 
       default:
         console.log('访客');
@@ -271,6 +286,7 @@ Page({
       url: '/pages/hotel/hotel',
     })
   },
+
   // 酒店详情
   goRoomType(row) {
     let {
@@ -288,6 +304,7 @@ Page({
       url: '/pages/strategy/strategy',
     })
   },
+
   // 攻略详情
   goDetails(row) {
     console.log(row)
@@ -305,6 +322,7 @@ Page({
       url: "/pages/theater/theater"
     })
   },
+
   // 票务详情
   purchase(row) {
     let {
@@ -323,5 +341,64 @@ Page({
     })
   },
 
-  // 截图
+  headerSwiperChange(e) {
+    this.setData({
+      headerCurrentIndex: e.detail.current
+    })
+  },
+
+  // 首页轮播图列表
+  async getBannerList() {
+    let res = await displayApi.bannerImageList({
+      positionCode: 15,
+    })
+    this.setData({
+      bannerList: res.data
+    })
+    console.log(this.data.bannerList)
+  },
+
+  // 轮播图跳转
+  headerSwiper(e) {
+
+    let {
+      item
+    } = e.currentTarget.dataset
+
+    if (item.jumpType == 2) {
+      wx.navigateTo({
+        url: `${item.jumpUrl}`
+      })
+    } else if (item.jumpType == 3) {
+      app.globalData.bannerUrl = item.jumpUrl;
+      wx.navigateTo({
+        url: "/subpackages/webviewHTML/webviewHTML"
+      })
+    }
+
+  },
+  // 首页弹窗获取
+  async getActivePopup() {
+    return;
+    let res = await displayApi.popupImage()
+    console.log("弹窗", res)
+  },
+
+
+  // 弹窗跳转
+  stopProp() {
+    console.log(123)
+  },
+
+  showPopup() {
+    this.setData({
+      show: true
+    });
+  },
+
+  onClose() {
+    this.setData({
+      show: false
+    });
+  },
 })

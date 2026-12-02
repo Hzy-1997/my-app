@@ -7,8 +7,15 @@
     "pages/theater/theater",
     "pages/userInformation/userInformation",
     "pages/touristGuide/touristGuide",
-    "pages/campsitePage/campsitePage"
+    "pages/campsitePage/campsitePage",
+    "pages/mapGuide/mapGuide",
+    "pages/performance/performance"
   ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于在景区地图上显示当前位置，方便导航"
+    }
+  },
   "subpackages": [
     {
       "root": "subpackages",
@@ -31,7 +38,20 @@
         "registrationInfor/registrationInfor",
         "sightseeingBus/sightseeingBus",
         "transportationPage/transportationPage",
-        "licensePlate/licensePlate"
+        "licensePlate/licensePlate",
+        "realname/realname",
+        "aboutUs/aboutUs",
+        "customerService/customerService",
+        "feedback/feedback",
+        "serviceDetails/serviceDetails",
+        "intelligentService/intelligentService",
+        "order/order",
+        "orderDetail/orderDetail",
+        "traditional/traditional",
+        "interactive/interactive",
+        "performanceList/performanceList",
+        "performanceDetails/performanceDetails",
+        "webviewHTML/webviewHTML"
       ]
     }
   ],
@@ -47,8 +67,12 @@
         "text": "首页"
       },
       {
+        "pagePath": "pages/mapGuide/mapGuide",
+        "text": "地图"
+      },
+      {
         "pagePath": "pages/userInformation/userInformation",
-        "text": "登录"
+        "text": "我的"
       }
     ]
   },

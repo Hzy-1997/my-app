@@ -1,0 +1,254 @@
+page {
+  background-color: #f7f8fa;
+  color: #1f2430;
+}
+
+
+.container_img {
+  height: 450rpx;
+}
+
+.header {
+  margin-bottom: 36rpx;
+  padding: 32rpx 28rpx 0rpx;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1f2430;
+  line-height: 1.4;
+}
+
+.subtitle {
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: #ff9f4d;
+}
+
+.tag-row {
+  margin-top: 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.tag {
+  padding: 10rpx 20rpx;
+  background-color: #eef4ff;
+  color: #3566dd;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+}
+
+.section {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.html {
+  min-height: 450rpx;
+}
+
+/* 适合人群 tag */
+.section-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.section-tag {
+  padding: 8rpx;
+  font-size: 26rpx;
+  color: #1a73e8;              /* 主题蓝 */
+  line-height: 1.4;
+}
+
+/* 注意事项 醒目块 */
+.section-notice {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 24rpx;
+  background: #fff7e6;         /* 浅橙底，警示但不刺眼 */
+  border-left: 6rpx solid #fa8c16; /* 左侧橙色竖条 */
+  border-radius: 8rpx;
+}
+
+.section-notice-icon {
+  flex-shrink: 0;
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+  color: #fff;
+  background: #fa8c16;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 32rpx;
+}
+
+.section-notice-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #d46b08;              /* 深橙文字，对比够 */
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2430;
+  margin-bottom: 16rpx;
+}
+
+.section-content {
+  font-size: 28rpx;
+  color: #4a5060;
+  line-height: 1.6;
+}
+
+.schedule-item {
+  font-size: 28rpx;
+  color: #4a5060;
+  padding: 15rpx 0;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0.5px solid #e5e5e5;
+}
+
+.schedule-item:last-child {
+  border-bottom: none;
+}
+
+.remind {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image {
+  width: 35rpx;
+  height: 35rpx;
+  margin-right: 10rpx;
+}
+
+.image image {
+  width: 35rpx;
+  height: 35rpx;
+}
+
+.bottom-spacing {
+  height: 40rpx;
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24rpx 28rpx calc(24rpx + env(safe-area-inset-bottom));
+  background-color: #ffffff;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.reserve-btn {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  background: linear-gradient(90deg, #35ccdd 0%, #ff9f43 100%);
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 700;
+  border-radius: 48rpx;
+  border: none;
+}
+
+.reserve-btn::after {
+  border: none;
+}
+
+/* 弹窗内容容器 */
+.remindBox {
+  padding: 40rpx;
+  background-color: #ffffff;
+  border-top-left-radius: 24rpx;
+  border-top-right-radius: 24rpx;
+}
+
+/* 预约场次 */
+.session-info {
+  margin-bottom: 40rpx;
+  font-size: 30rpx;
+}
+
+.session-label {
+  color: #333;
+  font-weight: bold;
+  margin: 20rpx 0rpx;
+}
+
+.session-value {
+  color: #666;
+  text-align: center;
+}
+
+/* 标题 */
+.remindTitle {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 24rpx;
+  font-weight: 500;
+}
+
+/* 时间选项容器 */
+.remindTime {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  /* 替代 margin，更优雅的排版 */
+  margin-bottom: 60rpx;
+}
+
+/* 单个时间选项默认样式 */
+.time {
+  padding: 16rpx 32rpx;
+  background-color: #f5f5f5;
+  color: #666;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+  /* 胶囊形状 */
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+/* 时间选项选中样式 (与您的截图保持一致) */
+.time.active {
+  background-color: #eef1ff;
+  color: #5b6bf0;
+  border: 1px solid #5b6bf0;
+  font-weight: 500;
+}
+
+/* 确定按钮 */
+.btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background-color: #5b6bf0;
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 12rpx;
+  margin-top: 20rpx;
+}
+
+/* 按钮点击态 */
+.btn:active {
+  opacity: 0.8;
+}
