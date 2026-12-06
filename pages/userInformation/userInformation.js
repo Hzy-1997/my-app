@@ -128,6 +128,7 @@ Page({
       return
     }
     res.data = cryptoUtil.decrypt(res.data)
+    console.log(JSON.parse(res.data))
     this.setData({
       userInformation: JSON.parse(res.data)
     })

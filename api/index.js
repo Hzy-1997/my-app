@@ -10,6 +10,7 @@ import * as scenicBusApi from "./sightseeingBus"
 import * as serviceSuggestionsApi from "./serviceSuggestions"
 import * as performanceApi from "./performance";
 import * as displayApi from "./display"
+import * as mapGuideApi from "./mapData"
 
 
 export {
@@ -24,4 +25,5 @@ export {
   serviceSuggestionsApi,
   performanceApi,
   displayApi,
+  mapGuideApi,
 };

@@ -84,10 +84,11 @@ Page({
       return
     }
     res.data = JSON.parse(cryptoUtil.decrypt(res.data))
-    res.data.idCard = cryptoUtil.decrypt(res.data.idCard)
-    res.data.phone = cryptoUtil.decrypt(res.data.phone)
+    res.data.idCard = res.data.idCard ? cryptoUtil.decrypt(res.data.idCard) : ""
+    res.data.phone = res.data.phone ? cryptoUtil.decrypt(res.data.phone) : ""
     res.data.idCardType = res.data.idCardType - 1
     res.data.sex = res.data.sex - 1
+    res.data.licensePlate = res.data.licensePlate ? res.data.licensePlate : "未绑定"
     for (let key in res.data) {
       this.setData({
         [`userInformation.${key}`]: res.data[key]

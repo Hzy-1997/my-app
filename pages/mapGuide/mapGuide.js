@@ -1,4 +1,9 @@
-// pages/mapGuide/mapGuide.js
+// pages/mapGuide/mapGuide.js 
+
+import {
+  mapGuideApi,
+} from "../../api/index"
+
 
 // ================= 工具函数：判断点是否在多边形内部（射线法） =================
 function isPointInPolygon(point, polygon) {
@@ -27,7 +32,7 @@ Page({
     // ================= 基础地图配置 =================
     longitude: 107.360323, // 地图中心点经度
     latitude: 32.475576, // 地图中心点纬度
-    scale: 12, // 初始缩放级别（12级能看到宏观大区）
+    scale: 12, // 初始缩放级别（12级能看到宏观片区）
     markers: [], // 最终交给地图组件渲染的标记点数组
 
     // ================= 状态控制变量 =================
@@ -117,58 +122,9 @@ Page({
       fillColor: "#1E90FF22", // 填充颜色（末尾的22代表透明度）
     }],
 
-    // ================= 层级 1：宏观 3个大区 =================
+    // ================= 层级 1：宏观 6个片区 =================
     level1Markers: [{
-        id: 101,
-        latitude: 32.475585,
-        longitude: 107.332404,
-        title: '西部大区',
-        isArea: true,
-        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-        width: 40,
-        height: 40,
-        callout: {
-          content: '西部大区',
-          display: 'ALWAYS',
-          padding: 8
-        }
-      },
-      {
-        id: 102,
-        latitude: 32.483718,
-        longitude: 107.367564,
-        title: '核心大区',
-        isArea: true,
-        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-        width: 40,
-        height: 40,
-        callout: {
-          content: '核心大区',
-          display: 'ALWAYS',
-          padding: 8
-        }
-      },
-      {
-        id: 103,
-        latitude: 32.47538,
-        longitude: 107.396161,
-        title: '东部大区',
-        isArea: true,
-        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-        width: 40,
-        height: 40,
-        callout: {
-          content: '东部大区',
-          display: 'ALWAYS',
-          padding: 8
-        }
-      }
-    ],
-
-    // ================= 层级 2：中观 6个片区 =================
-    level2Markers: [{
         id: 201,
-        parentId: 101,
         latitude: 32.478681,
         longitude: 107.374907,
         title: '核心-广场',
@@ -184,7 +140,6 @@ Page({
       },
       {
         id: 202,
-        parentId: 101,
         latitude: 32.482447,
         longitude: 107.361236,
         title: '核心-剧院',
@@ -200,7 +155,6 @@ Page({
       },
       {
         id: 206,
-        parentId: 102,
         latitude: 32.473032,
         longitude: 107.356679,
         title: '东区-水幕',
@@ -216,7 +170,6 @@ Page({
       },
       {
         id: 207,
-        parentId: 102,
         latitude: 32.469777,
         longitude: 107.341632,
         title: '东区-花海',
@@ -232,7 +185,6 @@ Page({
       },
       {
         id: 211,
-        parentId: 103,
         latitude: 32.472405,
         longitude: 107.404666,
         title: '西区-草坪',
@@ -248,7 +200,6 @@ Page({
       },
       {
         id: 212,
-        parentId: 103,
         latitude: 32.477191,
         longitude: 107.38616,
         title: '西区-舞台',
@@ -270,60 +221,62 @@ Page({
 
     // 顶部菜单 (修复了原先 id 重复的问题)
     topMenuList: [{
-      id: 1,
-      icon: "@",
-      selectedIcon: "#",
-      status: true,
-      title: "玩乐"
-    }, {
-      id: 2,
-      icon: "@",
-      selectedIcon: "#",
-      status: true,
-      title: "演出"
-    }, {
-      id: 3,
-      icon: "@",
-      selectedIcon: "#",
-      status: true,
-      title: "餐饮"
-    }, {
-      id: 4,
-      icon: "@",
-      selectedIcon: "#",
-      status: true,
-      title: "商店"
-    }, {
-      id: 5,
-      icon: "@",
-      selectedIcon: "#",
-      status: true,
-      title: "公共服务"
-    }, {
-      id: 6,
-      icon: "@",
-      selectedIcon: "#",
-      status: true,
-      title: "停车"
-    }, {
-      id: 7,
-      icon: "@",
-      selectedIcon: "#",
-      status: true,
-      title: "商店"
-    }, {
-      id: 8,
-      icon: "@",
-      selectedIcon: "#",
-      status: true,
-      title: "厕所"
-    }, {
-      id: 9,
-      icon: "@",
-      selectedIcon: "#",
-      status: true,
-      title: "停车"
-    }, ],
+        id: 1,
+        icon: "@",
+        selectedIcon: "#",
+        status: true,
+        title: "演出"
+      },
+      {
+        id: 2,
+        icon: "@",
+        selectedIcon: "#",
+        status: true,
+        title: "餐饮"
+      },
+      {
+        id: 3,
+        icon: "@",
+        selectedIcon: "#",
+        status: true,
+        title: "购物"
+      },
+      {
+        id: 4,
+        icon: "@",
+        selectedIcon: "#",
+        status: true,
+        title: "酒店"
+      },
+      {
+        id: 5,
+        icon: "@",
+        selectedIcon: "#",
+        status: true,
+        title: "休闲"
+      },
+      {
+        id: 6,
+        icon: "@",
+        selectedIcon: "#",
+        status: true,
+        title: "卫生间"
+      },
+      {
+        id: 7,
+        icon: "@",
+        selectedIcon: "#",
+        status: true,
+        title: "服务"
+      },
+      {
+        id: 8,
+        icon: "@",
+        selectedIcon: "#",
+        status: true,
+        title: "停车场"
+      },
+    ],
 
     isActive: 1,
     scrollLeft: 0, // 导航栏横向滚动距离（px）
@@ -339,75 +292,17 @@ Page({
     this.rpxScale = windowWidth / 750;
     this.windowWidth = windowWidth;
 
-    let tempLevel3 = [];
+    // 地图的真实缩放级别：手势缩放不会更新 data.scale，点击/聚合计算都以它为准
+    this.realScale = this.data.scale;
 
-    // 定义6个片区的中心点坐标
-    const areaCenters = [{
-        areaId: 201,
-        lat: 32.478681,
-        lng: 107.374907
-      },
-      {
-        areaId: 202,
-        lat: 32.482447,
-        lng: 107.361236
-      },
-      {
-        areaId: 206,
-        lat: 32.473032,
-        lng: 107.356679
-      },
-      {
-        areaId: 207,
-        lat: 32.469777,
-        lng: 107.341632
-      },
-      {
-        areaId: 211,
-        lat: 32.472405,
-        lng: 107.404666
-      },
-      {
-        areaId: 212,
-        lat: 32.477191,
-        lng: 107.38616
-      }
-    ];
-
-    // 模拟生成 60 个演出点，随机散布在 6 个片区中心点附近
-    for (let i = 1; i <= 60; i++) {
-      const area = areaCenters[i % 6]; // 轮流分配到不同片区
-      tempLevel3.push({
-        id: 1000 + i,
-        areaId: area.areaId,
-        latitude: area.lat + (Math.random() - 0.5) * 0.006,
-        longitude: area.lng + (Math.random() - 0.5) * 0.006,
-        title: `演出点 ${i}`,
-        isArea: false,
-        iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
-        width: 25,
-        height: 25,
-        callout: {
-          content: `演出点 ${i}`,
-          display: 'ALWAYS',
-          padding: 8,
-          borderRadius: 6
-        }
-      });
-    }
-
-    this.setData({
-      level3Markers: tempLevel3
-    });
+    this.getMapList(0)
 
     // 初始化下划线位置（onLoad 里的 setData 会参与首次渲染，不会闪动画）
     const initIndex = Math.max(0, this.data.topMenuList.findIndex(t => t.id === this.data.isActive));
     this.setData({
       lineOffset: this.calcLineOffset(initIndex)
     });
-
     this.lastScale = this.data.scale;
-    this.renderMarkers(this.data.scale);
   },
 
   // ================= 页面初次渲染完成后：测量导航栏真实布局 =================
@@ -457,10 +352,6 @@ Page({
       this.setData({
         markers: this.data.level1Markers
       });
-    } else if (scale <= 15) {
-      this.setData({
-        markers: this.data.level2Markers
-      });
     } else {
       const clusteredMarkers = this.calculateClusters(this.data.level3Markers, scale);
       this.setData({
@@ -471,72 +362,79 @@ Page({
 
   // ================= 【核心算法】自研点聚合计算 =================
   calculateClusters(rawMarkers, currentScale) {
+    // 【1. 极致缩放判断】如果缩放到18级及以上，或者用户强制点击了聚合点（isMaxZoom为true）
+    // 则不再聚合，把所有原始点位直接返回展示
     if (currentScale >= 18 || this.data.isMaxZoom) {
-      return rawMarkers.map(single => {
-        return {
-          id: single.id,
-          latitude: single.latitude,
-          longitude: single.longitude,
-          iconPath: single.iconPath,
-          width: single.width,
-          height: single.height,
-          callout: single.callout
-        };
-      });
+      return rawMarkers.map(single => ({ ...single }));
     }
 
+    // 【2. 计算聚合半径】随着缩放级别(currentScale)变大，聚合半径呈指数级缩小
+    // 基础半径是 0.002，缩放级别比16大多少，就乘多少次 0.6
+    // 比如：16级时半径为0.002，17级时为0.0012，使得放大后点位更容易散开
     const clusterRadius = 0.002 * Math.pow(0.6, currentScale - 16);
-    let clusters = [];
+    let clusters = []; // 存放所有聚合簇的数组，每一项包含中心点坐标和内部包含的原始点集合
 
+    // 【3. 遍历所有原始点位，进行就近合并】
     rawMarkers.forEach(point => {
-      let added = false;
+      let added = false; // 标记当前点是否已经被加入到了已有的聚合簇中
+
+      // 遍历当前已存在的所有聚合簇
       for (let i = 0; i < clusters.length; i++) {
         const c = clusters[i];
+
+        // 计算当前点到该聚合簇中心点的经纬度差值
         const dLat = point.latitude - c.centerLat;
         const dLng = point.longitude - c.centerLng;
+
+        // 计算两点之间的相对直线距离（勾股定理，由于是微小范围，直接用经纬度差近似）
         const distance = Math.sqrt(dLat * dLat + dLng * dLng);
 
+        // 如果距离小于设定的聚合半径，说明它们离得很近，应该聚合在一起
         if (distance < clusterRadius) {
+          // 将当前点加入该聚合簇
           c.points.push(point);
+
+          // 重新计算该聚合簇的中心点（取所有点的平均经纬度）
           c.centerLat = (c.centerLat * (c.points.length - 1) + point.latitude) / c.points.length;
           c.centerLng = (c.centerLng * (c.points.length - 1) + point.longitude) / c.points.length;
-          added = true;
-          break;
+
+          added = true; // 标记已加入
+          break; // 跳出循环，处理下一个点
         }
       }
 
+      // 如果遍历完所有已有的聚合簇，发现这个点离谁都不够近，那就自立门户，新建一个聚合簇
       if (!added) {
         clusters.push({
           centerLat: point.latitude,
           centerLng: point.longitude,
-          points: [point]
+          points: [point] // 当前簇里只有它自己
         });
       }
     });
 
+    // 【4. 将聚合结果转换为地图组件能识别的 Marker 数组】
     let finalMarkers = clusters.map((cluster, index) => {
-      const count = cluster.points.length;
+      const count = cluster.points.length; // 获取该聚合簇里包含的点位数量
 
+      // 情况 A：如果这个簇里只有1个点，说明它是孤立点，直接按原来的样式渲染
       if (count === 1) {
         const single = cluster.points[0];
+        return { ...single };
+      }
+      // 情况 B：如果这个簇里有多个点，就渲染成一个“聚合点”（显示包含的数量）
+      else {
         return {
-          id: single.id,
-          latitude: single.latitude,
-          longitude: single.longitude,
-          iconPath: single.iconPath,
-          width: single.width,
-          height: single.height,
-          callout: single.callout
-        };
-      } else {
-        return {
+          // 聚合点的 ID 从 9000 开始分配，防止和真实点位的 ID 冲突
+          // （后面的点击事件就是通过 markerId >= 9000 来判断用户点的是聚合点）
           id: 9000 + index,
-          latitude: cluster.centerLat,
+          latitude: cluster.centerLat, // 使用计算好的中心点
           longitude: cluster.centerLng,
           iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
           width: 35,
           height: 35,
           callout: {
+            // 气泡提示：显示【数量个】以及第一个点位的标题（作为一个代表）
             content: `【${count}个】${cluster.points[0].title}`,
             display: 'ALWAYS',
             padding: 6,
@@ -558,6 +456,14 @@ Page({
 
     // ----- 1. 处理拖动结束（边界回弹检测） -----
     if (e.type === 'end' && e.causedBy === 'drag') {
+      // 拖动地图说明用户已离开刚才点击的聚合点：解除“强制炸开”，按当前缩放级别重新聚合
+      if (this.data.isMaxZoom) {
+        this.setData({
+          isMaxZoom: false
+        });
+        this.renderMarkers(this.realScale);
+      }
+
       setTimeout(() => {
         mapCtx.getCenterLocation({
           success: (res) => {
@@ -579,7 +485,7 @@ Page({
             }
           }
         });
-      }, 300);
+      }, 1000);
       return;
     }
 
@@ -589,6 +495,7 @@ Page({
     mapCtx.getScale({
       success: (res) => {
         const realScale = res.scale;
+        this.realScale = realScale;
         if (Math.abs(realScale - this.lastScale) < 0.2) return;
 
         const oldLevel = this.getLevelByScale(this.lastScale);
@@ -612,8 +519,68 @@ Page({
   // ================= 辅助方法：根据缩放级别划分层级 =================
   getLevelByScale(scale) {
     if (scale <= 13) return 1;
-    if (scale <= 15) return 2;
     return 3;
+  },
+
+  // ================= 获取数据列表 =================
+  async getMapList(index) {
+    wx.showLoading({
+      title: '加载中',
+    })
+    let res = await mapGuideApi.mapPoints({
+      type: index
+    })
+    // 后端返回的是演出原始数据，保留全部字段，只补上地图渲染必需的 marker 属性
+    const markers = (res.data || []).map(item => ({
+      ...item,
+      iconPath: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+      width: 35,
+      height: 35,
+      callout: {
+        content: item.title,
+        display: 'BYCLICK',
+        padding: 8
+      }
+    }));
+    this.setData({
+      level3Markers: markers,
+      isMaxZoom: false // 换了分类，之前点击聚合点的“强制炸开”状态不再有意义
+    });
+    wx.hideLoading()
+    this.renderMarkers(this.realScale);
+  },
+
+  // ================= 点击片区 / 聚合点：放大并平移到目标位置 =================
+  zoomToTarget(target, scale, isMaxZoom) {
+    const mapCtx = wx.createMapContext('showMap', this);
+
+    const apply = () => {
+      this.setData({
+        scale: scale,
+        isMaxZoom: isMaxZoom
+      });
+      this.lastScale = scale;
+      this.realScale = scale;
+
+      // 平滑移动视野，移动结束后再按新的缩放级别渲染点位
+      mapCtx.moveToLocation({
+        latitude: target.latitude,
+        longitude: target.longitude,
+        success: () => {
+          setTimeout(() => this.renderMarkers(scale), 400);
+        }
+      });
+    };
+
+    // data.scale 已等于目标值但地图实际不在该级别时（中间手势缩放过），setData 不会生效，
+    // 先写回真实缩放级别制造一次变化，再设置目标值
+    if (this.data.scale === scale && this.realScale !== scale) {
+      this.setData({
+        scale: this.realScale
+      }, apply);
+    } else {
+      apply();
+    }
   },
 
   // ================= 统一点击事件处理 =================
@@ -629,51 +596,17 @@ Page({
 
     if (!target) return;
 
-    // 情况 1：点击的是 层级 1 或 层级 2
+    // 情况 1：点击的是 层级 1（片区）
     if (target.isArea) {
-      let nextScale = this.lastScale <= 13 ? 14 : 17;
-
-      // 使用 moveToLocation 平滑移动到目标区域
-      const mapCtx = wx.createMapContext('showMap', this);
-
-      // 先设置状态
-      this.setData({
-        scale: nextScale,
-        isMaxZoom: false
-      });
-      this.lastScale = nextScale;
-
-      // 平滑移动视野
-      mapCtx.moveToLocation({
-        latitude: target.latitude,
-        longitude: target.longitude,
-        success: () => {
-          setTimeout(() => this.renderMarkers(nextScale), 400);
-        }
-      });
-
+      this.zoomToTarget(target, 17, false);
     }
     // 情况 2：点击的是自研聚合出来的“聚合点”
     else if (markerId >= 9000) {
-      const maxScale = 18;
-      const mapCtx = wx.createMapContext('showMap', this);
-
-      this.setData({
-        scale: maxScale,
-        isMaxZoom: true
-      });
-      this.lastScale = maxScale;
-
-      mapCtx.moveToLocation({
-        latitude: target.latitude,
-        longitude: target.longitude,
-        success: () => {
-          this.renderMarkers(maxScale);
-        }
-      });
+      this.zoomToTarget(target, 18, true);
     }
     // 情况 3：点击的是普通的演出点
     else {
+      console.log("普通点位")
       wx.showModal({
         title: '演出详情',
         content: target.callout.content,
@@ -682,21 +615,18 @@ Page({
     }
   },
 
-
-  // 标签切换
-  menuType(e) {
+  // =================  标签切换  =================
+  async menuType(e) {
     const type = Number(e.currentTarget.dataset.type);
-    const index = Number(e.currentTarget.dataset.index); // wx:for 的下标，用于定位标签位置
-
-    if (type === this.data.isActive) return; // 点的是当前已选中的标签，不处理
-
+    const index = Number(e.currentTarget.dataset.index);
+    if (type === this.data.isActive) return;
     this.setData({
       isActive: type,
       // 下划线滑到新标签下方：transform 值变化会触发 CSS transition 补间动画
-      lineOffset: this.calcLineOffset(index)
+      lineOffset: this.calcLineOffset(index),
     });
-
     this.scrollNavTo(index);
+    this.getMapList(index)
   },
 
   // ================= 计算下划线的位置（单位 px） =================

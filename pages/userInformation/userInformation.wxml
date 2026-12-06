@@ -8,7 +8,7 @@
       </view>
       <view class="member-info">
         <view class="member-info_name">
-          {{userInformation.nickName}}
+          {{userInformation.nickName?userInformation.nickName:userInformation.userName}}
         </view>
         <view class="member-info_card">
           会员ID: {{userInformation.memberCardNo}}</view>

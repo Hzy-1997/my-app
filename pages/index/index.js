@@ -34,6 +34,8 @@ Page({
     dada: [],
     show: true,
     bannerList: [],
+    popupList: [],
+    popupIndex: 0,
   },
 
   /**
@@ -334,7 +336,6 @@ Page({
     });
   },
 
-
   onSwiperChange(e) {
     this.setData({
       currentIndex: e.detail.current
@@ -379,15 +380,41 @@ Page({
   },
   // 首页弹窗获取
   async getActivePopup() {
-    return;
-    let res = await displayApi.popupImage()
+
+    let res = await displayApi.popupImage({
+      positionCode: 23,
+    })
     console.log("弹窗", res)
+    if (res.code == 200) {
+      this.setData({
+        popupList: res.data
+      })
+    }
   },
 
 
   // 弹窗跳转
-  stopProp() {
-    console.log(123)
+  stopProp(e) {
+    let {
+      item
+    } = e.currentTarget.dataset
+    console.log(item)
+    if (item.jumpType == 1) {
+      this.setData({
+        show: false
+      });
+    } else if (item.jumpType == 2) {
+      wx.navigateTo({
+        url: `${item.jumpUrl}`
+      })
+    } else if (item.jumpType == 3) {
+      app.globalData.HtmlUrl = item.jumpUrl;
+      wx.navigateTo({
+        url: "/subpackages/webviewHTML/webviewHTML"
+      })
+    }
+
+
   },
 
   showPopup() {
@@ -397,8 +424,22 @@ Page({
   },
 
   onClose() {
-    this.setData({
-      show: false
-    });
+    console.log(123)
+    console.log(this.data.popupIndex)
+    console.log(this.data.popupList.length)
+    if (this.data.popupList.length - 1 <= this.data.popupIndex) {
+      this.setData({
+        show: false
+      });
+    } else {
+      this.setData({
+        popupIndex: this.data.popupIndex + 1
+      });
+      console.log(this.data.popupIndex)
+    }
+
+
+
+
   },
 })

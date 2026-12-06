@@ -366,7 +366,6 @@ page {
   align-items: center;
   justify-content: center;
   z-index: 9999;
-  border: 1px solid;
 }
 
 .custom-popup {
@@ -375,7 +374,6 @@ page {
   align-items: center;
   justify-content: center;
   position: relative;
-  border: 1px solid;
 }
 
 .close-btn {
@@ -392,10 +390,8 @@ page {
   background: rgba(0, 0, 0, 0.6);
   border-radius: 50%;
   z-index: 10;
-  border: 1px solid #fff;
 }
 
 .popup-img {
-  border: 1px solid;
   max-width: 700rpx;
 }
