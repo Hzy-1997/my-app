@@ -3,9 +3,11 @@
   <nav-bar id="nav-bar" title="{{navTitle}}" always-show-title="{{true}}" styleShowColor="{{true}}" />
 
   <view class="head">
-    <view class="banner-bg">
-      <!-- <image class="banner-ig" src="..." mode="aspectFill" /> -->
-    </view>
+    <swiper class="banner-bg" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{8000}}" duration="{{1000}}" circular="{{true}}" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#ffffff">
+      <swiper-item wx:for="{{bannerList}}" wx:key="index">
+        <image class="banner-img" src="{{gImgUrl}}{{item.imageUrl}}" mode="" />
+      </swiper-item>
+    </swiper>
   </view>
 
   <view class="scrollBox">
@@ -14,7 +16,7 @@
       <view class="card-list">
         <view class="show-card" wx:for="{{acePerformance}}" wx:key="item" bind:tap="performanceDetails" data-item="{{item}}">
           <view class="card-coverBox">
-            <!-- <image class="card-cover" src="..." mode="aspectFill" /> -->
+            <image class="card-cover" src="{{gImgUrl}}{{item.coverImage}}" mode="aspectFill" />
           </view>
           <view class="card-info">
             <view class="card-name">{{item.name}}</view>

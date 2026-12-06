@@ -2,6 +2,8 @@
   "usingComponents": {
     "van-loading": "@vant/weapp/loading/index",
     "van-toast": "@vant/weapp/toast/index",
-    "van-empty": "@vant/weapp/empty/index"
-  }
+    "van-empty": "@vant/weapp/empty/index",
+    "nav-bar": "/components/nav-bar/nav-bar"
+  },
+  "navigationStyle": "custom"
 }

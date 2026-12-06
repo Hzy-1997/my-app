@@ -56,6 +56,9 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
+    // this.setData({
+    //   show: true
+    // })
     this.getHotelList()
     this.getStrategyList()
     this.getTicketList()

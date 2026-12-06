@@ -1,6 +1,14 @@
 <view class="container">
+  <!-- 自定义顶部导航栏 -->
+  <nav-bar id="nav-bar" title="{{navTitle}}" always-show-title="{{true}}" styleShowColor="{{true}}" />
   <van-toast id="van-toast" />
-  <view class="carousel">轮播图</view>
+  <view class="carousel">
+    <swiper class="carousel-swiper" circular autoplay="{{true}}" interval="5000" duration="500">
+      <swiper-item wx:for="{{bannerList}}" wx:key="imageUrl">
+        <image class="carousel-img" src="{{gImgUrl}}{{item.imageUrl}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+  </view>
   <view class="Content-area">
     <view class="information">
       <view class="location-box">

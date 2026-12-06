@@ -63,6 +63,7 @@
     </view>
     <view>》</view>
   </view>
+  
 
   <view class="settings">
     <view class="settings_box" bind:tap="changeInformation" data-id="{{userInformation.id}}">

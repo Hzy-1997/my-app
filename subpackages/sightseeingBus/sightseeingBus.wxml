@@ -3,22 +3,24 @@
   <!-- 自定义顶部导航栏 -->
   <nav-bar id="nav-bar" />
   <view class="carousel">
-    <swiper indicator-dots="{{indicatorDots}}" autoplay="{{autoplay}}" interval="{{interval}}" duration="{{duration}}">
-      <block wx:for="{{background}}" wx:key="*this">
+    <swiper indicator-dots="{{indicatorDots}}" autoplay="{{true}}" interval="{{interval}}" duration="{{duration}}" interval="{{8000}}" duration="{{1000}}">
+      <block wx:for="{{bannerList}}" wx:key="*this">
         <swiper-item>
-          <view class="swiper-item {{item}}">{{item}}</view>
+          <view class="swiper-item">
+            <image src="{{gImgUrl}}{{item.imageUrl}}" mode="" />
+          </view>
         </swiper-item>
       </block>
     </swiper>
 
     <view class="hero-section">
       <view class="info-title">
-        <view class="hero-title">岳麓山风景区 观光车</view>
-        <view class="btn-guide">乘车指南</view>
+        <view class="hero-title">光雾山风景区 观光车</view>
+        <view class="btn-guide" bind:tap="guideBtn">乘车指南</view>
       </view>
       <view class="info-list">
         <view class="info-item"><i class="info-icon icon-clock"></i>
-          <view class="info-text">开放时间 8:30-20:00(南门线路，运营17:30结束)</view>
+          <view class="info-text">开放时间 8:30-20:00(运营17:30结束)</view>
         </view>
         <view class="info-item">
           <view class="info-text">咨询电话 0731-82294576</view>
@@ -90,15 +92,24 @@
       <view class="ticket_icon">
         <image src="../../assets/image/ticket.png" mode="" />
       </view>
-      <view class="ticket_title">购票须知</view>
-      <view class="ticket_text">
+      <view class="ticket_title" wx:if="{{noticeGuide}}">乘车指南</view>
+      <view class="ticket_title" wx:else>购票须知</view>
+      <view class="ticket_text" wx:if="{{noticeGuide}}">
+
+        <view>1、每款票种点立即购票后将会出现详细的乘车须知，请核对清楚后再进行购票;。</view>
+        <view>2、免票政策:1.2米以下孩童且未单独占座;。</view>
+        <view>3、双程票停票时间为营运截止前一个半小时，特殊情况需停票时见停票通知。</view>
+        <view>4、观光车排队区域暂未设定军人、未成年人、老年人、残疾人等特殊人群的优先通道，请各位游客按秩序排队乘坐。</view>
+      </view>
+
+      <view class="ticket_text" wx:else>
         <view>1，实名购票，一人一票，当日有效，过期作废。</view>
         <view>2，1.2米以下儿童免票（需成人陪同），1.2—1.5米儿童半价。</view>
         <view>3，按线路站点候车乘车，服从引导，严禁携带危险品。</view>
         <view>4，车票售出不退不换，遗失不补，停运可退改。</view>
       </view>
-
-      <view class="agree" bind:tap="agree">我已阅读并同意上述须知</view>
+      <view class="agree" bind:tap="onClose" wx:if="{{noticeGuide}}">已须知</view>
+      <view class="agree" bind:tap="agree" wx:else>我已阅读并同意上述须知</view>
     </view>
   </van-popup>
 

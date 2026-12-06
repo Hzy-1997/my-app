@@ -1,7 +1,9 @@
 // subpackages/theater/theater.js
+const app = getApp()
 
 import {
-  ticketingApi
+  ticketingApi,
+  displayApi,
 } from "../../api/index"
 import Toast from '@vant/weapp/toast/toast';
 Page({
@@ -10,6 +12,7 @@ Page({
    * 页面的初始数据
    */
 
+
   data: {
     show: false,
     sidebarItems: ['推荐', '山地项目优惠', '年卡', '优惠票'],
@@ -17,7 +20,9 @@ Page({
     minDate: new Date().getTime(),
     maxDate: new Date(2026, 0, 24).getTime(), // 1月是0
     formatter: null,
-    ticketingList: []
+    ticketingList: [],
+    gImgUrl: app.globalData.gImgUrl,
+    bannerList: [],
   },
 
   /**
@@ -27,6 +32,7 @@ Page({
     this.setData({
       formatter: this.formatter.bind(this)
     });
+    this.getBannerList()
   },
 
   /**
@@ -94,6 +100,17 @@ Page({
     wx.navigateTo({
       url: `/subpackages/ticketOrder/ticketOrder?id=${index}`,
     });
+  },
+
+  // 轮播图列表
+  async getBannerList() {
+    let res = await displayApi.bannerImageList({
+      positionCode: 18,
+    })
+    this.setData({
+      bannerList: res.data
+    })
+    console.log(this.data.bannerList)
   },
 
 

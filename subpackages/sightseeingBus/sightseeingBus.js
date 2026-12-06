@@ -1,7 +1,8 @@
 // subpackages/sightseeingBus/sightseeingBus.js
-
+const app = getApp()
 import {
-  scenicBusApi
+  scenicBusApi,
+  displayApi
 } from "../../api/index"
 
 import Toast from '@vant/weapp/toast/toast';
@@ -12,10 +13,9 @@ Page({
    * 页面的初始数据
    */
   data: {
-    background: ['demo-text-1', 'demo-text-2', 'demo-text-3'],
     indicatorDots: true,
     vertical: false,
-    autoplay: false,
+    noticeGuide: false,
     interval: 2000,
     duration: 500,
     scenicBusList: [],
@@ -29,6 +29,8 @@ Page({
     ticketDetails: "",
     unitPrice: "",
     totalPrice: "",
+    gImgUrl: app.globalData.gImgUrl,
+    bannerList: [],
   },
 
   /**
@@ -50,6 +52,7 @@ Page({
    */
   onShow() {
     this.getscenicBusList()
+    this.getBannerList()
   },
 
   /**
@@ -85,6 +88,17 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+
+  // 轮播图列表
+  async getBannerList() {
+    let res = await displayApi.bannerImageList({
+      positionCode: 16,
+    })
+    this.setData({
+      bannerList: res.data
+    })
+    console.log(this.data.bannerList)
   },
 
   // 切换种类
@@ -178,6 +192,7 @@ Page({
     if (res.code === 200 && res.data) {
       this.setData({
         show: true,
+        noticeGuide: false,
         ticketDetails: res.data,
         unitPrice: res.data.price,
         // 初始化时保留两位小数
@@ -189,13 +204,20 @@ Page({
     }
   },
 
+  // 指南
+  guideBtn() {
+    this.setData({
+      noticeGuide: true,
+      show: true
+    })
+  },
+
   onClose() {
     this.setData({
       show: false,
-      buyShow: false
+      buyShow: false,
     });
   },
-
 
   agree() {
     this.setData({

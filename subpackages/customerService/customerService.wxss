@@ -25,8 +25,32 @@
   left: 0rpx;
   right: 0rpx;
   /* background: #265438; */
+  /* 无轮播图时的兜底背景 */
   background: linear-gradient(160deg, #3D7A52 0%, #2B5E3F 40%, #1F4A30 100%);
   padding: 0rpx 30rpx;
+  overflow: hidden;
+}
+
+/* 头部轮播图，铺满整个头部区域 */
+.banner-swiper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* 文字覆盖在轮播图上面 */
+.service-info {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.45);
 }
 
 .online-service-main-box {

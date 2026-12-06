@@ -3,7 +3,14 @@
 
   <!-- 在线客服 -->
   <view class="online-service-main">
-    <view style=" color: #fff;">
+    <!-- 轮播图背景 -->
+    <swiper class="banner-swiper" circular autoplay="{{true}}" interval="5000" duration="500" wx:if="{{bannerList.length > 0}}">
+      <swiper-item wx:for="{{bannerList}}" wx:key="imageUrl">
+        <image class="banner-img" src="{{gImgUrl}}{{item.imageUrl}}" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+    <!-- 文字覆盖在图片上面 -->
+    <view class="service-info">
       <view class="service-title">游客服务</view>
       <view class="service-text">光雾山景区服务中心</view>
       <view class="service-time">服务时间：08:00-18:00</view>

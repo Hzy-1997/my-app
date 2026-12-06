@@ -1,5 +1,5 @@
 // subpackages/performanceList/performanceList.js
-
+const app = getApp()
 import {
   performanceApi,
 } from "../../api/index"
@@ -13,7 +13,7 @@ Page({
     programTime: [],
     page: 1,
     pageSize: 10,
-
+    gImgUrl: app.globalData.gImgUrl,
     hasMore: true, // 是否还有更多数据
     isLoading: false, // 是否正在加载中，防止重复请求
   },

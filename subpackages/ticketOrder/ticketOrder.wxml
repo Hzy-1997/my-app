@@ -3,7 +3,11 @@
   <view class="container-box">
 
     <view class="carousel">
-
+      <swiper class="carousel-swiper" circular autoplay="{{true}}" interval="6000" duration="1000">
+        <swiper-item wx:for="{{ticketDetails.banners}}" wx:key="*this">
+          <image class="carousel-img" src="{{gImgUrl}}{{item}}" mode="" />
+        </swiper-item>
+      </swiper>
     </view>
     <view class="information-registration">
       <!-- 日期 -->
@@ -69,5 +73,5 @@
   <!-- 价格日期弹窗 -->
   <!-- <van-calendar show="{{ show }}"  min-date="{{minDate}}" max-date="{{maxDate}}" bind:close="onClose" bind:confirm="onConfirm" /> -->
 
-  <van-calendar show="{{ show }}" formatter="{{ formatter }}" color="#21774A"  min-date="{{minDate}}" max-date="{{maxDate}}" bind:close="onClose" bind:confirm="onConfirm" />
+  <van-calendar show="{{ show }}" formatter="{{ formatter }}" color="#21774A" min-date="{{minDate}}" max-date="{{maxDate}}" bind:close="onClose" bind:confirm="onConfirm" />
 </view>

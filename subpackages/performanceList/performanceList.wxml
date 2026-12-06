@@ -9,7 +9,7 @@
     <view class="performance-card" wx:for="{{performanceList}}" wx:key="item" bind:tap="goDetail" data-id="{{item.id}}">
       <view class="performance-card_cover">
         <view class="performance-card_img">
-          <!-- <image src="..." mode="aspectFill" /> -->
+          <image src="{{gImgUrl}}{{item.coverImage}}" mode="" />
         </view>
         <view class="performance-card_badge" wx:if="{{item.csThere}}">
           <view class="badge-time">{{item.nextShowTime}}</view>
@@ -53,6 +53,10 @@
 
   <!-- 按时间展示 -->
   <view class="timeline-container" wx:else>
+    <!-- 空状态提示：没有节目排期时给用户反馈 -->
+    <view class="empty-tip" wx:if="{{timelineData.length === 0 && !isLoading}}">
+      {{performanceList.length > 0 ? '今日暂无节目排期' : '今日暂无节目排期'}}
+    </view>
     <scroll-view scroll-y="true" style="height: 1300rpx;" scroll-into-view="{{toView}}" scroll-top="{{scrollTop}}">
       <view class="timeline-list">
         <view></view>

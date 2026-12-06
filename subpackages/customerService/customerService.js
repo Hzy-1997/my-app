@@ -12,6 +12,10 @@ import {
   topBarHeight
 } from "../../utils/util"
 
+import {
+  displayApi
+} from "../../api/index"
+
 Page({
 
   /**
@@ -19,14 +23,16 @@ Page({
    */
   data: {
     navTitle: "游客服务",
-    data: data
+    data: data,
+    gImgUrl: app.globalData.gImgUrl,
+    bannerList: [],
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-
+    this.getBannerList()
   },
 
   /**
@@ -99,7 +105,18 @@ Page({
     wx.navigateTo({
       url: `/subpackages/intelligentService/intelligentService`,
     })
-  }
+  },
+
+  // 首页轮播图列表
+  async getBannerList() {
+    let res = await displayApi.bannerImageList({
+      positionCode: 22,
+    })
+    this.setData({
+      bannerList: res.data
+    })
+    console.log(this.data.bannerList)
+  },
 
 
 

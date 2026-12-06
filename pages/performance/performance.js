@@ -1,7 +1,8 @@
 // pages/performance/performance.js
-
+const app = getApp()
 import {
   performanceApi,
+  displayApi,
 } from "../../api/index"
 Page({
 
@@ -13,6 +14,8 @@ Page({
     acePerformance: [],
     classicNum: "",
     interactionNum: "",
+    gImgUrl: app.globalData.gImgUrl,
+    bannerList: [],
   },
 
   /**
@@ -34,6 +37,7 @@ Page({
    */
   onShow() {
     this.getPerformanceList()
+    this.getBannerList()
   },
 
   /**
@@ -71,6 +75,17 @@ Page({
 
   },
 
+  // 首页轮播图列表
+  async getBannerList() {
+    let res = await displayApi.bannerImageList({
+      positionCode: 17,
+    })
+    this.setData({
+      bannerList: res.data
+    })
+    console.log(this.data.bannerList)
+  },
+
   // 获取演出列表
   async getPerformanceList() {
     let res = await performanceApi.strategyListApi({
@@ -101,6 +116,7 @@ Page({
       classicNum: quantityA,
       interactionNum: quantityB,
     })
+
   },
 
 

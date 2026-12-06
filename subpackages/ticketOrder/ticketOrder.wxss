@@ -6,15 +6,26 @@
 
 
 .carousel {
-  height: 350rpx;
+  height: 385rpx;
   padding-bottom: 10rpx;
+}
+
+/* 轮播图铺满容器 */
+.carousel-swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-img {
+  width: 100%;
+  height: 100%;
 }
 
 
 .information-registration {
   width: 100%;
   position: absolute;
-  top: calc(350rpx - 5rpx);
+  top: calc(400rpx - 5rpx);
 }
 
 

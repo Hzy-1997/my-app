@@ -1,5 +1,7 @@
 // subpackages/ticketOrder/ticketOrder.js
 
+const app = getApp()
+
 import {
   ticketInfor
 } from "../../api/ticketing.js"
@@ -15,7 +17,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    gImgUrl: app.globalData.gImgUrl,
     id: 10,
     userName: "小学校",
     phone: "18782111202",
